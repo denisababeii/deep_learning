@@ -1,3 +1,5 @@
+# I have not saved the jobs since I ran them in the command line
+
 bsub -env "MODEL=atom_jepa, OVERRIDES=model.freeze_encoder=true, TASK=classification" < finetune.sh
 bsub -env "MODEL=atom_jepa, OVERRIDES=model.freeze_encoder=true, model.freeze_epochs=10, TASK=classification" < finetune.sh
 
