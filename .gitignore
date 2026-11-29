@@ -8,3 +8,5 @@ outputs/*
 !outputs/.gitkeep
 
 optuna_runs/
+
+data

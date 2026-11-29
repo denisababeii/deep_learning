@@ -49,6 +49,7 @@ class AtomJEPAModel(nn.Module):
         self.encoder.set_grad_checkpointing(not cfg.freeze_encoder)
         self.encoder.requires_grad_(not cfg.freeze_encoder)
         self.readout = build_readout(readout, self.encoder.embedding_dim, n_targets).to(self.encoder.device)
+        self.n_conformers = 10  # number of conformers per molecule
 
     @property
     def device(self):

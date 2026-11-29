@@ -29,9 +29,10 @@ def masked_loss(model, pred, y, task, mean, std, l2sp):
         return None
     # Index BEFORE applying the loss: multiplying NaN losses by zero is not safe.
     if task == 'regression':
-        return nn.functional.mse_loss(pred[mask], ((y - mean) / std)[mask])
-    bce_loss = nn.functional.binary_cross_entropy_with_logits(pred[mask], y[mask])
-    return bce_loss + l2sp(model)
+        loss = nn.functional.mse_loss(pred[mask], ((y - mean) / std)[mask])
+    else:
+        loss = nn.functional.binary_cross_entropy_with_logits(pred[mask], y[mask])
+    return loss + l2sp(model.encoder)
 
 
 
@@ -80,7 +81,9 @@ def predict(model, loader, task, mean, std):
     values = np.concatenate(out)
     if not np.isfinite(values).all():
         raise RuntimeError('Nonfinite predictions')
-    values = np.stack([values[i:i+10].mean(axis=0) for i in range(0, len(values), 10)])  # average over the 10 conformers per molecule
+    k = getattr(model, 'n_conformers', 1)
+    if k > 1:  # average prediction of conformers
+        values = np.stack([values[i:i+k].mean(axis=0) for i in range(0, len(values), k)])
     return values
 
 

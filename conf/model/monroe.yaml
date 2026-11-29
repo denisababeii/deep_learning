@@ -23,3 +23,5 @@ train:
   batch_size: 4
   weight_decay: 1.0e-4
   grad_clip: 1.0
+  # Monroe do not have l2sp regularization
+  l2sp_alpha: 0.0
