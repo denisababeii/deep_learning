@@ -1,0 +1,1 @@
+bsub -env "MODEL=monroe, TASK=classification" < finetune.sh
