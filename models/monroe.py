@@ -124,7 +124,7 @@ class MonroeModel(nn.Module):
     def fit_preprocessing(self, train):
         pass
 
-    def loader(self, frame, targets, batch_size, shuffle=False):
+    def loader(self, frame, targets, batch_size, shuffle=False, mode="train"):
 
         graphs = self._get_graphs(frame)
 
