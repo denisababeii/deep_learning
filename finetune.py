@@ -108,6 +108,14 @@ def train_torch(cfg, train, val, targets, task, data, out):
     optimizer = torch.optim.AdamW(model.param_groups(), weight_decay=cfg.train.weight_decay)
     best = float('inf')
     for epoch in range(1, cfg.train.epochs + 1):
+        # Uncomment for adding freezing
+        # if (cfg.model.freeze_encoder and cfg.model.freeze_epochs > 0 and epoch == cfg.model.freeze_epochs + 1):
+        #     model.set_encoder_frozen(False)
+        #     optimizer.add_param_group({
+        #         'params': list(model.encoder.parameters()),
+        #         'lr': cfg.model.encoder_lr,
+        #         'weight_decay': cfg.train.weight_decay,
+        #     })
         model.train()
         loss_sum, observed = 0., 0
         for batch in train_loader:
@@ -180,7 +188,7 @@ def main(cfg):
                 raise ValueError(f'{t} needs both classes in train and validation; revise split')
     config = cfg_dict(cfg)
     packages = ['torch', 'atom-jepa', 'rdkit', 'numpy', 'pandas', 'scikit-learn', 'hydra-core',
-                'descriptastorus', 'lightgbm']
+                'descriptastorus', 'lightgbm', 'monroe', 'torch-geometric', 'datamol']
     config.update(targets=targets, output_dir=str(out),
                   versions={k: importlib.metadata.version(k) for k in packages},
                   preparation=json.loads((data / 'manifest.json').read_text()),
@@ -203,6 +211,16 @@ def main(cfg):
     vp = val[['SMILES', 'Molecule_Name']].copy()
     vp[targets] = validation_predictions
     vp.to_csv(out / 'validation_predictions.csv', index=False)
+    # Uncomment for adding freezing
+    # if cfg.evaluate_test:
+    #     test = pd.read_csv(data / task / 'test.csv')
+    #     predictions = predict_frame(test)
+    #     test_scores = metrics(test, predictions, targets, task)
+    #     (out / 'test_metrics.json').write_text(json.dumps(test_scores, indent=2))
+    #     output = test[['SMILES', 'Molecule_Name']].copy()
+    #     output[targets] = predictions
+    #     output.to_csv(out / 'test_predictions.csv', index=False)
+    #     print(f'Held-out test metrics: {test_scores}')
     # Only now load and evaluate the held-out labelled test split.
     test = pd.read_csv(data / task / 'test.csv')
     if not len(test):
