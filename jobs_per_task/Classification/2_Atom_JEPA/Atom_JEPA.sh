@@ -1,4 +1,7 @@
-# I didn't save the jobs since I just ran in the command line, but I am attaching the config.json files from the output
+bsub -env "MODEL=atom_jepa, OVERRIDES=model.freeze_encoder=true, TASK=classification" < finetune.sh
+bsub -env "MODEL=atom_jepa, OVERRIDES=model.freeze_encoder=true, model.freeze_epochs=10, TASK=classification" < finetune.sh
+
+# I didn't save all the jobs since I just ran in the command line, but I am attaching the config.json files from the output
 
 # {
 #   "task": "classification",
