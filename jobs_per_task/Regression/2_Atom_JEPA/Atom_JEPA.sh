@@ -73,7 +73,7 @@ bsub -q gpuv100 -W 10:00 -env "MODEL=atom_jepa, TASK=regression, OVERRIDES=$B tr
 # Conformer control
 bsub -q gpuv100 -W 20:00 -env "MODEL=atom_jepa, TASK=regression, OVERRIDES=model.precision=fp32 train.batch_size=4 train.epochs=40 train.l2sp_alpha=0.0" < finetune.sh
 
-# L2 regularization sweep
+# L2-SP regularization sweep
 B="model.precision=fp32 train.batch_size=4 train.epochs=40"
 for A in 1.0e-4 1.0e-3 1.0e-2 1.0e-1; do
   bsub -q gpuv100 -W 20:00 -env "MODEL=atom_jepa, TASK=regression, OVERRIDES=$B train.l2sp_alpha=$A" < finetune.sh
