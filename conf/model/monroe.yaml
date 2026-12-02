@@ -11,6 +11,7 @@ model:
   checkpoint: monroe/Monroe/checkpoint
 
   freeze_encoder: false
+  freeze_epochs: 0
 
   # Lr
   encoder_lr: 1.0e-5
